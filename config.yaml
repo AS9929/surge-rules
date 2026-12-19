@@ -179,6 +179,13 @@ rulesets:
     policy: Chatgpt
     matching: extended-matching
     apply_denylist: true
+    # 仅接收经核对的服务域名及子域，新增平台需复核后放行。
+    allowed_upstream_domains:
+      - openai.com
+      - chatgpt.com
+      - oaistatic.com
+      - oaiusercontent.com
+      - oaistatsig.com
     upstream:
       - https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/OpenAI/OpenAI.list
       - https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/OpenAi.list
@@ -188,6 +195,16 @@ rulesets:
     policy: Gemini
     matching: extended-matching
     apply_denylist: true
+    # 仅接收经核对的服务域名及子域，新增平台需复核后放行。
+    allowed_upstream_domains:
+      - ai.google.dev
+      - alkalimakersuite-pa.clients6.google.com
+      - makersuite.google.com
+      - bard.google.com
+      - deepmind.com
+      - deepmind.google
+      - gemini.google.com
+      - generativeai.google
     upstream:
       - https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Gemini/Gemini.list
       - https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/BardAI/BardAI.list
@@ -246,6 +263,19 @@ rulesets:
       - ip-asn,
       - ip-cidr
       - launchdarkly.com
+    # 仅接收经核对的服务域名及子域，新增平台需复核后放行。
+    allowed_upstream_domains:
+      - githubcopilot.com
+      - groq.com
+      - together.xyz
+      - copilot-proxy.githubusercontent.com
+      - sydney.bing.com
+      - ai.azure.com
+      - copilot.cloud.microsoft
+      - copilot.microsoft.com
+      - grazie.ai
+      - grazie.aws.intellij.net
+      - jetbrains.ai
     upstream:
       - https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/AI.list
       - https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Copilot/Copilot.list

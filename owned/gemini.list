@@ -11,3 +11,8 @@ DOMAIN,jules.google
 DOMAIN,jules.google.com
 DOMAIN-SUFFIX,antigravity.google
 DOMAIN,antigravity.google.com
+
+# Colab 只匹配产品域名，避免关键字接管无关网站。
+DOMAIN-SUFFIX,colab.research.google.com
+DOMAIN,colab.google
+DOMAIN-SUFFIX,colab.googleusercontent.com

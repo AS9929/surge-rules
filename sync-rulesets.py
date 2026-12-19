@@ -174,6 +174,10 @@ def build_list(item: dict, cfg: dict) -> tuple[str, list[str], list[str]]:
     rel = item_relpath(item)
     use_deny = bool(item.get("apply_denylist"))
     denylist = list(cfg.get("denylist") or []) if use_deny else []
+    # 启用范围限制时，缺省以外的空清单也必须拒绝所有上游规则。
+    allowed = item.get("allowed_upstream_domains")
+    if "allowed_upstream_domains" in item and not isinstance(allowed, list):
+        raise ValueError(f"{name}: allowed_upstream_domains must be a list")
     skip_kw = [k.lower() for k in (item.get("skip_keywords") or [])]
     exceptions = [
         domain_key(line)
@@ -203,6 +207,13 @@ def build_list(item: dict, cfg: dict) -> tuple[str, list[str], list[str]]:
                 continue
             if skip_kw and any(k in key for k in skip_kw):
                 continue
+            if allowed is not None:
+                # 只接受普通域名规则，防止 ASN、关键字、共享地址及附加参数扩大范围。
+                kind, host = domain_key(key)
+                if kind not in {"domain", "domain-suffix"} or key.count(",") != 1:
+                    continue
+                if not any(host == root or host.endswith("." + root) for root in allowed):
+                    continue
             if skip_exact or skip_suffix:
                 kind, host = domain_key(key)
                 if kind in {"domain", "domain-suffix"} and (
