@@ -142,6 +142,28 @@ rulesets:
     policy: Claude
     matching: extended-matching
     apply_denylist: true
+    # 仅过滤上游，专属租户由 owned 精确维护。避免同步时重新接管公共服务。
+    skip_keywords:
+      - domain-keyword,
+      - sentry
+      - datadog
+      - browser-intake
+      - stripe
+      - intercom
+      - sift
+      - hcaptcha
+      - recaptcha
+      - challenges.cloudflare.com
+      - growthbook
+      - statsig
+      - usefathom
+      - segment.io
+      - googleapis.com
+      - withpersona.com
+      - frompersona.com
+      - yoti.com
+      - raw.githubusercontent.com
+      - formulae.brew.sh
     upstream:
       - https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Claude/Claude.list
       - https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Surge/Anthropic/Anthropic.list
