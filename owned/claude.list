@@ -24,10 +24,8 @@ DOMAIN-SUFFIX,modelcontextprotocol.io
 DOMAIN,servd-anthropic-website.b-cdn.net
 DOMAIN,o1158394.ingest.us.sentry.io
 
-# 保留现有地址策略，本次仅收窄共享域名。
-IP-CIDR,34.8.0.0/16,no-resolve
-IP-CIDR,153.61.208.0/20,no-resolve
+# 仅使用 Anthropic 公布的客户端访问目标，不包含云厂商共享网段及服务出向地址。
+# https://platform.claude.com/docs/en/api/ip-addresses
+IP-CIDR,160.79.104.0/23,no-resolve
 IP-CIDR,153.61.224.0/22,no-resolve
-IP-CIDR,160.79.104.0/21,no-resolve
-IP-CIDR6,2607:6bc0::/32,no-resolve
-IP-ASN,399358,no-resolve
+IP-CIDR6,2607:6bc0::/48,no-resolve

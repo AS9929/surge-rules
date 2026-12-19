@@ -144,6 +144,11 @@ rulesets:
     apply_denylist: true
     # 仅过滤上游，专属租户由 owned 精确维护。避免同步时重新接管公共服务。
     skip_keywords:
+      # IP 只由 owned 维护，避免上游重新引入整段 ASN 或共享云地址。
+      - ip-cidr
+      - ip-asn
+      - ip-suffix
+      - geoip,
       - domain-keyword,
       - sentry
       - datadog
